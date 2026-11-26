@@ -285,6 +285,17 @@ h3 { font: 600 1.25rem/1.25 var(--titulo); }
 .topo nav a.ativo { color: var(--nevoa); }
 .topo nav a.ativo::after, .topo nav a:not(.botao):hover::after { transform: scaleX(1); }
 
+/* GitHub em destaque no menu */
+.topo nav a.link-github { display: inline-flex; align-items: center; gap: .45rem; padding: .45rem .8rem; border: 1px solid rgba(198,243,107,.35); border-radius: .65rem; color: var(--limao); background: rgba(198,243,107,.06); font: 500 .85rem var(--mono); transition: border-color .2s, background .2s, transform .15s; }
+.topo nav a.link-github:hover { border-color: var(--limao); background: rgba(198,243,107,.12); color: var(--limao); transform: translateY(-1px); }
+.topo nav a.link-github::after { display: none; }
+@media (max-width: 640px) {
+  .topo nav a.link-github { display: inline-flex !important; padding: .45rem; }
+  .topo nav a.link-github span { display: none; }
+  .topo nav { gap: .6rem; }
+  .topo .botao.pequeno, .assinatura b { white-space: nowrap; }
+}
+
 /* brilho que passa no botão */
 .botao { position: relative; overflow: hidden; }
 .botao::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.5) 50%, transparent 70%); transform: translateX(-120%); transition: transform .7s cubic-bezier(.2,.7,.2,1); }
