@@ -27,7 +27,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ $p['nome'] }} | Dev front-end sênior</title>
-    <meta name="description" content="{{ $p['resumo'] }} {{ $p['condicoes'] }}">
+    <meta name="description" content="{{ $p['resumo'] }} {{ $p['sobre'] }}">
     <meta property="og:title" content="{{ $p['nome'] }} | Dev front-end sênior">
     <meta property="og:description" content="{{ $p['resumo'] }}">
     <meta property="og:type" content="website">
@@ -37,7 +37,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('css/site.css') }}?v=17">
+    <link rel="stylesheet" href="{{ asset('css/site.css') }}?v=18">
     <script>
         // Liga o movimento só quando dá pra animar. Sem JS ou com "reduzir movimento", nada fica escondido.
         if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
@@ -76,7 +76,7 @@
         <div class="luz-mouse" aria-hidden="true"></div>
         <div class="caixa abertura-grade">
             <div>
-                <p class="bigode" data-revelar>&gt;_ {{ $p['funcao'] }} · PJ remoto<span class="cursor" aria-hidden="true"></span></p>
+                <p class="bigode" data-revelar>&gt;_ {{ $p['funcao'] }} · <span class="sem-quebra">amante de tecnologia</span><span class="cursor" aria-hidden="true"></span></p>
                 <h1 class="palavras">@foreach (explode(' ', $p['titulo']) as $palavra)<span>{{ $palavra }}</span> @endforeach</h1>
                 <p class="lead" data-revelar>{{ $p['resumo'] }}</p>
                 <div class="botoes" data-revelar>
@@ -100,7 +100,7 @@
 <pre class="foto-codigo" aria-hidden="true"><b>const</b> dev = {
   nome: 'João Paulo',
   stack: ['vue', 'react', 'laravel'],
-  modelo: 'PJ', remoto: <b>true</b>,
+  nerd: 'nas horas livres',
 }</pre>
                 </div>
                 <span class="canto c1"></span><span class="canto c2"></span><span class="canto c3"></span><span class="canto c4"></span>
@@ -265,7 +265,7 @@
         <div class="caixa contato-caixa">
             <span class="picto-grande" data-revelar>{!! $picto('4rem') !!}</span>
             <h2 data-revelar>Vamos conversar?</h2>
-            <p class="texto-secao" data-revelar>{{ $p['condicoes'] }} Disponível para vaga ou projeto de front-end e produto.</p>
+            <p class="texto-secao" data-revelar>Disponível para vaga ou projeto de front-end e produto.</p>
             <div class="botoes centro" data-revelar>
                 @if ($whats)<a href="{{ $whats }}" class="botao" target="_blank" rel="noopener">{!! $icone('conversa') !!}WhatsApp</a>@endif
                 @if ($c['email'])<a href="mailto:{{ $c['email'] }}" class="botao vazado">{!! $icone('email') !!}{{ $c['email'] }}</a>@endif

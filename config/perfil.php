@@ -8,13 +8,13 @@ return [
     'funcao' => 'dev front-end sênior',
     'titulo' => 'Interfaces rápidas, código limpo e entrega de ponta a ponta',
     'resumo' => 'Trabalho com front-end há mais de 15 anos, com Vue, React e TypeScript. Também escrevo a API, cuido do banco e coloco no ar, então o time não fica esperando por mim.',
-    'condicoes' => 'Atendo como PJ, 100% remoto.',
+    'sobre' => 'Amante de tecnologia e nerd nos momentos livres.',
     'foto' => 'eu2.jpg',
 
     'numeros' => [
         ['valor' => '15+', 'rotulo' => 'anos de front-end'],
         ['valor' => '5', 'rotulo' => 'sistemas em produção'],
-        ['valor' => 'PJ', 'rotulo' => '100% remoto'],
+        ['valor' => '12', 'rotulo' => 'projetos abertos'],
     ],
 
     // Preencher antes de publicar.

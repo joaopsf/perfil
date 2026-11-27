@@ -376,3 +376,6 @@ h3 { font: 600 1.25rem/1.25 var(--titulo); }
 /* Carregar mais projetos */
 .projeto[hidden] { display: none; }
 .mais-projetos { display: flex; justify-content: center; margin-top: 2rem; }
+
+/* Frase da faixa do topo quebra inteira, nunca no meio */
+.sem-quebra { white-space: nowrap; }
