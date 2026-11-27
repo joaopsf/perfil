@@ -226,3 +226,21 @@
     }, '0px 0px -20% 0px');
   }
 })();
+
+// "Carregar mais projetos": mostra os cartões escondidos e leva o foco pro primeiro novo.
+(function () {
+  var botao = document.querySelector('[data-mais-projetos]');
+  if (!botao) return;
+  botao.addEventListener('click', function () {
+    var extras = document.querySelectorAll('.projeto-extra[hidden]');
+    extras.forEach(function (el, i) {
+      el.hidden = false;
+      el.style.setProperty('--atraso', (i * 70) + 'ms');
+      void el.offsetWidth; // aplica o estado inicial antes de animar
+      el.classList.add('visivel');
+    });
+    botao.parentNode.remove();
+    var primeiro = extras[0] && extras[0].querySelector('a');
+    if (primeiro) primeiro.focus({ preventScroll: true });
+  });
+})();

@@ -15,6 +15,7 @@
             'codigo' => '<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 6l-3 12"/>',
             'play' => '<circle cx="12" cy="12" r="9"/><path d="M10 8.5l5.5 3.5-5.5 3.5z"/>',
             'site' => '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+            'mais' => '<path d="M12 5v14M5 12h14"/>',
             'telas' => '<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 15l5-5 4 4 3-3 6 6"/><circle cx="15.5" cy="8.5" r="1.3"/>',
         ][$n];
         return '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'.$d.'</svg>';
@@ -36,7 +37,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('css/site.css') }}?v=16">
+    <link rel="stylesheet" href="{{ asset('css/site.css') }}?v=17">
     <script>
         // Liga o movimento só quando dá pra animar. Sem JS ou com "reduzir movimento", nada fica escondido.
         if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
@@ -174,9 +175,9 @@
             <p class="bigode" data-revelar>&gt;_ projetos abertos</p>
             <h2 data-revelar>Código para você ler</h2>
             <p class="texto-secao" data-revelar>Projetos pequenos e completos, com o código aberto no GitHub. Cada um mostra uma tecnologia diferente do jeito que eu usaria num time.</p>
-            <div class="projetos">
-                @foreach ($p['projetos'] as $proj)
-                    <article @class(['projeto', 'com-luz', 'construindo' => $proj['em_construcao']]) data-revelar>
+            <div class="projetos" id="lista-projetos">
+                @foreach ($p['projetos'] as $i => $proj)
+                    <article @class(['projeto', 'com-luz', 'construindo' => $proj['em_construcao'], 'projeto-extra' => $i >= 6]) data-revelar @if($i >= 6) hidden @endif>
                         <div class="projeto-topo">
                             <h3>{{ $proj['nome'] }}</h3>
                             @if ($proj['em_construcao'])<span class="selo">em construção</span>@endif
@@ -192,6 +193,12 @@
                     </article>
                 @endforeach
             </div>
+            @if (count($p['projetos']) > 6)
+                <noscript><style>.projeto-extra[hidden]{display:flex}.mais-projetos{display:none}</style></noscript>
+                <div class="mais-projetos">
+                    <button type="button" class="botao vazado" data-mais-projetos aria-controls="lista-projetos">{!! $icone('mais') !!}Carregar mais {{ count($p['projetos']) - 6 }} projetos</button>
+                </div>
+            @endif
         </div>
     </section>
     @endif
@@ -284,6 +291,6 @@
 </div>
 
 <script>window.BASE_PRODUTOS = @json(asset('produtos'));</script>
-<script src="{{ asset('js/site.js') }}?v=10" defer></script>
+<script src="{{ asset('js/site.js') }}?v=11" defer></script>
 </body>
 </html>

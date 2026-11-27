@@ -146,11 +146,19 @@ return [
     // Miniprojetos com código aberto. 'em_construcao' => true mostra o cartão sem links.
     'projetos' => [
         [
-            'nome' => 'Assina',
-            'o_que_e' => 'Fluxo de assinatura de documentos: sobe o PDF, arrasta os campos, define quem assina e baixa o PDF assinado com a trilha de auditoria.',
-            'stack' => ['Vue 3', 'TypeScript', 'Pinia', 'GraphQL', 'Vitest'],
-            'codigo' => 'https://github.com/joaopsf/assina',
-            'demo' => 'https://joaopsf.github.io/assina/',
+            'nome' => 'Quadro Kanban',
+            'o_que_e' => 'Quadro estilo Trello com arrastar e soltar no mouse, no toque e no teclado, atualização otimista que desfaz sozinha se o servidor falhar e sincronia entre abas.',
+            'stack' => ['Vue 3', 'Pinia', 'TypeScript'],
+            'codigo' => 'https://github.com/joaopsf/quadro-kanban',
+            'demo' => 'https://joaopsf.github.io/quadro-kanban/',
+            'em_construcao' => false,
+        ],
+        [
+            'nome' => 'Busca com autocomplete',
+            'o_que_e' => 'A busca clássica de entrevista feita direito: espera a pessoa parar de digitar, cancela a requisição velha, guarda em cache e funciona inteira pelo teclado.',
+            'stack' => ['React', 'TypeScript', 'WAI-ARIA'],
+            'codigo' => 'https://github.com/joaopsf/busca-autocomplete',
+            'demo' => 'https://joaopsf.github.io/busca-autocomplete/',
             'em_construcao' => false,
         ],
         [
@@ -178,11 +186,51 @@ return [
             'em_construcao' => false,
         ],
         [
+            'nome' => 'Cotações em tempo real',
+            'o_que_e' => 'Painel com centenas de atualizações por segundo que não trava: agrupa por quadro, reconecta sozinho quando a conexão cai e desenha o gráfico ao vivo.',
+            'stack' => ['Angular', 'RxJS', 'WebSocket'],
+            'codigo' => 'https://github.com/joaopsf/cotacoes-tempo-real',
+            'demo' => 'https://joaopsf.github.io/cotacoes-tempo-real/',
+            'em_construcao' => false,
+        ],
+        [
+            'nome' => 'Assina',
+            'o_que_e' => 'Fluxo de assinatura de documentos: sobe o PDF, arrasta os campos, define quem assina e baixa o PDF assinado com a trilha de auditoria.',
+            'stack' => ['Vue 3', 'TypeScript', 'Pinia', 'GraphQL', 'Vitest'],
+            'codigo' => 'https://github.com/joaopsf/assina',
+            'demo' => 'https://joaopsf.github.io/assina/',
+            'em_construcao' => false,
+        ],
+        [
             'nome' => 'Formulário por esquema',
             'o_que_e' => 'Formulário inteiro gerado a partir de um esquema em JSON, com validação, campos dependentes, acessibilidade e um editor visual ao lado.',
             'stack' => ['Angular', 'Reactive Forms', 'TypeScript'],
             'codigo' => 'https://github.com/joaopsf/formulario-esquema',
             'demo' => 'https://joaopsf.github.io/formulario-esquema/',
+            'em_construcao' => false,
+        ],
+        [
+            'nome' => 'Checkout em etapas',
+            'o_que_e' => 'Carrinho e checkout em etapas com máquina de estados, cupons calculados em centavos, CEP pela ViaCEP e pagamento simulado que não cria pedido em dobro.',
+            'stack' => ['React', 'TypeScript', 'Zod'],
+            'codigo' => 'https://github.com/joaopsf/checkout-etapas',
+            'demo' => 'https://joaopsf.github.io/checkout-etapas/',
+            'em_construcao' => false,
+        ],
+        [
+            'nome' => 'Explorador de API',
+            'o_que_e' => 'Explorador de livros sobre a API pública da Open Library, com busca, filtros e paginação salvos na URL, cache, pré-carregamento e todos os estados de tela.',
+            'stack' => ['Vue 3', 'TanStack Query', 'Vue Router'],
+            'codigo' => 'https://github.com/joaopsf/explorador-api',
+            'demo' => 'https://joaopsf.github.io/explorador-api/',
+            'em_construcao' => false,
+        ],
+        [
+            'nome' => 'Componentes acessíveis',
+            'o_que_e' => 'Biblioteca de componentes feita do zero (modal, abas, menu, toast, calendário) com teclado, foco e leitor de tela certos e testes de acessibilidade.',
+            'stack' => ['React', 'TypeScript', 'axe'],
+            'codigo' => 'https://github.com/joaopsf/componentes-acessiveis',
+            'demo' => 'https://joaopsf.github.io/componentes-acessiveis/',
             'em_construcao' => false,
         ],
         [
@@ -194,6 +242,7 @@ return [
             'em_construcao' => false,
         ],
     ],
+
 
     'omniahub' => [
         'site' => 'https://omniahub.com.br',

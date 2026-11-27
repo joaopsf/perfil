@@ -372,3 +372,7 @@ h3 { font: 600 1.25rem/1.25 var(--titulo); }
 .botao .ico, .link-site .ico, .projeto-links a .ico { transition: transform .2s; }
 .botao:hover .ico, .link-site:hover .ico, .projeto-links a:hover .ico { transform: translateY(-1px) scale(1.08); }
 .link-github svg { width: 18px; height: 18px; }
+
+/* Carregar mais projetos */
+.projeto[hidden] { display: none; }
+.mais-projetos { display: flex; justify-content: center; margin-top: 2rem; }
