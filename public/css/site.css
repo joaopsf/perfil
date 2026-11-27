@@ -364,3 +364,11 @@ h3 { font: 600 1.25rem/1.25 var(--titulo); }
 
 @media (max-width: 1100px) { .motivos { grid-template-columns: repeat(2, 1fr); } .projetos { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 640px) { .motivos, .projetos { grid-template-columns: 1fr; } }
+
+/* Ícones nos botões e links */
+.ico { width: 1.1em; height: 1.1em; flex: none; }
+.botao { gap: .5rem; }
+.link-site, .projeto-links a, .ver-telas { display: inline-flex; align-items: center; gap: .4rem; }
+.botao .ico, .link-site .ico, .projeto-links a .ico { transition: transform .2s; }
+.botao:hover .ico, .link-site:hover .ico, .projeto-links a:hover .ico { transform: translateY(-1px) scale(1.08); }
+.link-github svg { width: 18px; height: 18px; }

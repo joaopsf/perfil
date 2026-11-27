@@ -5,6 +5,20 @@
     $principal = $whats ?: ($c['email'] ? 'mailto:'.$c['email'] : '#contato');
     $temFoto = file_exists(public_path($p['foto']));
     $picto = fn ($tam = '2.5rem') => '<svg width="'.$tam.'" height="'.$tam.'" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21 V8 H21"/><path d="M43 8 H56 V21"/><path d="M56 43 V56 H43"/><path d="M21 56 H8 V43"/><path d="M20 23 L29 32 L20 41"/></g><rect class="picto-cursor" x="33" y="37" width="13" height="5" rx="1.5" fill="var(--limao)"/></svg>';
+    // Ícones de traço (currentColor), um por função de botão.
+    $icone = function ($n) {
+        $d = [
+            'conversa' => '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/>',
+            'baixo' => '<path d="M12 5v14"/><path d="M6 13l6 6 6-6"/>',
+            'email' => '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+            'linkedin' => '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/>',
+            'codigo' => '<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 6l-3 12"/>',
+            'play' => '<circle cx="12" cy="12" r="9"/><path d="M10 8.5l5.5 3.5-5.5 3.5z"/>',
+            'site' => '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+            'telas' => '<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 15l5-5 4 4 3-3 6 6"/><circle cx="15.5" cy="8.5" r="1.3"/>',
+        ][$n];
+        return '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'.$d.'</svg>';
+    };
 @endphp
 <!doctype html>
 <html lang="pt-BR">
@@ -22,7 +36,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('css/site.css') }}?v=15">
+    <link rel="stylesheet" href="{{ asset('css/site.css') }}?v=16">
     <script>
         // Liga o movimento só quando dá pra animar. Sem JS ou com "reduzir movimento", nada fica escondido.
         if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
@@ -49,7 +63,7 @@
                     <span>GitHub</span>
                 </a>
             @endif
-            <a href="#contato" class="botao pequeno">Falar comigo</a>
+            <a href="#contato" class="botao pequeno">{!! $icone('conversa') !!}Falar comigo</a>
         </nav>
     </div>
     <div class="progresso-pagina" aria-hidden="true"></div>
@@ -65,8 +79,8 @@
                 <h1 class="palavras">@foreach (explode(' ', $p['titulo']) as $palavra)<span>{{ $palavra }}</span> @endforeach</h1>
                 <p class="lead" data-revelar>{{ $p['resumo'] }}</p>
                 <div class="botoes" data-revelar>
-                    <a href="#por-que" class="botao">Por que me contratar</a>
-                    <a href="{{ $principal }}" class="botao vazado" @if($whats) target="_blank" rel="noopener" @endif>Falar comigo</a>
+                    <a href="#por-que" class="botao">Por que me contratar{!! $icone('baixo') !!}</a>
+                    <a href="{{ $principal }}" class="botao vazado" @if($whats) target="_blank" rel="noopener" @endif>{!! $icone('conversa') !!}Falar comigo</a>
                 </div>
                 <ul class="numeros" data-revelar>
                     @foreach ($p['numeros'] as $n)
@@ -142,7 +156,7 @@
                             <p class="exp-onde">{{ $e['empresa'] }} · {{ $e['local'] }}</p>
                             <p>{{ $e['texto'] }}</p>
                             @if (count($e['stack']))<ul class="stack">@foreach ($e['stack'] as $s)<li>{{ $s }}</li>@endforeach</ul>@endif
-                            @if (! empty($e['link']))<a class="link-site" href="{{ $e['link'][0] }}">{{ $e['link'][1] }} ↓</a>@endif
+                            @if (! empty($e['link']))<a class="link-site" href="{{ $e['link'][0] }}">{{ $e['link'][1] }}{!! $icone('baixo') !!}</a>@endif
                         </div>
                     </li>
                 @endforeach
@@ -171,8 +185,8 @@
                         <ul class="stack">@foreach ($proj['stack'] as $s)<li>{{ $s }}</li>@endforeach</ul>
                         @if (! $proj['em_construcao'])
                             <div class="projeto-links">
-                                @if ($proj['codigo'])<a href="{{ $proj['codigo'] }}" target="_blank" rel="noopener">código ↗</a>@endif
-                                @if ($proj['demo'])<a href="{{ $proj['demo'] }}" target="_blank" rel="noopener">ver funcionando ↗</a>@endif
+                                @if ($proj['codigo'])<a href="{{ $proj['codigo'] }}" target="_blank" rel="noopener">{!! $icone('codigo') !!}código</a>@endif
+                                @if ($proj['demo'])<a href="{{ $proj['demo'] }}" target="_blank" rel="noopener">{!! $icone('play') !!}ver funcionando</a>@endif
                             </div>
                         @endif
                     </article>
@@ -220,7 +234,7 @@
                                 <img @if($t === 1) src="{{ asset('produtos/'.$prod['id'].'/01.webp') }}" class="ativa" loading="lazy" @else data-src="{{ asset('produtos/'.$prod['id'].'/'.sprintf('%02d', $t).'.webp') }}" @endif alt="{{ $t === 1 ? 'Tela do '.$prod['nome'] : '' }}">
                             @endfor
                             <span class="pontos" aria-hidden="true">@for ($t = 1; $t <= $prod['telas']; $t++)<i @class(['ativo' => $t === 1])></i>@endfor</span>
-                            <span class="ver-telas">Ver {{ $prod['telas'] }} telas</span>
+                            <span class="ver-telas">{!! $icone('telas') !!}Ver {{ $prod['telas'] }} telas</span>
                         </button>
                         <div class="produto-texto">
                             <h3>{{ $prod['nome'] }}</h3>
@@ -231,7 +245,7 @@
                             <ul class="stack">
                                 @foreach ($prod['stack'] as $s)<li>{{ $s }}</li>@endforeach
                             </ul>
-                            <a href="{{ $prod['site'] }}" target="_blank" rel="noopener" class="link-site">{{ str_replace('https://', '', $prod['site']) }} ↗</a>
+                            <a href="{{ $prod['site'] }}" target="_blank" rel="noopener" class="link-site">{!! $icone('site') !!}{{ str_replace('https://', '', $prod['site']) }}</a>
                         </div>
                     </article>
                 @endforeach
@@ -246,10 +260,10 @@
             <h2 data-revelar>Vamos conversar?</h2>
             <p class="texto-secao" data-revelar>{{ $p['condicoes'] }} Disponível para vaga ou projeto de front-end e produto.</p>
             <div class="botoes centro" data-revelar>
-                @if ($whats)<a href="{{ $whats }}" class="botao" target="_blank" rel="noopener">WhatsApp</a>@endif
-                @if ($c['email'])<a href="mailto:{{ $c['email'] }}" class="botao vazado">{{ $c['email'] }}</a>@endif
-                @if ($c['linkedin'])<a href="{{ $c['linkedin'] }}" class="botao vazado" target="_blank" rel="noopener">LinkedIn</a>@endif
-                @if ($c['github'])<a href="{{ $c['github'] }}" class="botao vazado" target="_blank" rel="noopener">GitHub</a>@endif
+                @if ($whats)<a href="{{ $whats }}" class="botao" target="_blank" rel="noopener">{!! $icone('conversa') !!}WhatsApp</a>@endif
+                @if ($c['email'])<a href="mailto:{{ $c['email'] }}" class="botao vazado">{!! $icone('email') !!}{{ $c['email'] }}</a>@endif
+                @if ($c['linkedin'])<a href="{{ $c['linkedin'] }}" class="botao vazado" target="_blank" rel="noopener">{!! $icone('linkedin') !!}LinkedIn</a>@endif
+                @if ($c['github'])<a href="{{ $c['github'] }}" class="botao vazado" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>@endif
             </div>
         </div>
     </section>
